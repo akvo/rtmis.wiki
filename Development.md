@@ -1,0 +1,48 @@
+## Environment Setup
+
+Expected that PORT 5432 and 3000 are not being used by other services.
+
+### Start
+
+For initial run, you need to create a new docker volume.
+```bash
+./dc.sh up -d
+```
+
+```bash
+docker volume create rtmis-docker-sync
+```
+
+The app should be running at: [localhost:3000](http://localhost:3000). Any endpoints with prefix
+- `^/api/*` is redirected to [localhost:8000/api](http://localhost:8000/api)
+- `^/static-files/*` is for worker service in [localhost:8000](http://localhost:8000/static-files)
+
+Network Config:
+- [setupProxy.js](https://github.com/akvo/rtmis/blob/main/frontend/src/setupProxy.js)
+- [mainnetwork](https://github.com/akvo/rtmis/blob/docker-compose.override.yml#L4-L8) container setup
+
+
+### Log
+
+```bash
+./dc.sh log --follow <container_name>
+```
+Available containers:
+- backend
+- frontend
+- mainnetwork
+- db
+- pgadmin
+
+### Stop
+
+```bash
+./dc.sh stop
+```
+
+### Teardown
+
+```bash
+docker-compose down -v
+docker volume rm rtmis-docker-sync
+```
