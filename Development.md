@@ -1,3 +1,9 @@
+## Prerequisite
+
+- Docker > v19
+- Docker Compose > v2.1
+- Docker Sync 0.7.1
+
 ## Environment Setup
 
 Expected that PORT 5432 and 3000 are not being used by other services.
