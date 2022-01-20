@@ -40,3 +40,21 @@ fi
 ```
 
 Network config: [nginx](https://github.com/akvo/rtmis/blob/main/frontend/nginx/conf.d/default.conf)
+
+Choose application credentials based on application infrastructure and where it runs.
+
+## Storing Images (Optional)
+
+Example for pushing images to [Google container registry](https://cloud.google.com/container-registry/) only
+
+```bash
+gcloud auth activate-service-account --key-file=/home/semaphore/.secrets/gcp.json
+gcloud config set project <project_name>
+gcloud config set container/cluster <zone_name e.g europe-west1-d>
+gcloud config set compute/zone <zone_name e.g europe-west1-d>
+gcloud config set container/use_client_certificate False
+gcloud auth configure-docker "eu.gcr.io"
+
+docker push "eu.gcr.io/<project_name>/rtmis/backend:latest
+docker push "eu.gcr.io/<project_name>/rtmis/backend:latest
+```
